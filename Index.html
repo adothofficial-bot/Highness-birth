@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1"
+  />
+  <title>Happy Birthday HIGHNESS ✨</title>
+  <meta name="description" content="A fully animated birthday surprise with countdown, interactive cake, balloons, confetti, sparkles, music, and a midnight reveal." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Starry gradient background and effects canvas -->
+  <div class="stars" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <section class="card">
+      <header>
+        <h1 class="headline">Happy Birthday <span class="royal">HIGHNESS</span> 👑</h1>
+        <p class="sub">
+          Counting down to your moment, and then—magic I made just for you.
+        </p>
+      </header>
+
+      <div class="grid">
+        <!-- Cake + knife stage -->
+        <div class="stage" aria-label="Birthday cake stage">
+          <div class="cake" id="cake" tabindex="0" role="button" aria-label="Cut the cake">
+            <div class="knife" aria-hidden="true">
+              <div class="blade"></div>
+              <div class="handle"></div>
+            </div>
+
+            <!-- top tier -->
+            <div class="tier top">
+              <div class="icing">
+                <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+                <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+              </div>
+              <div class="candles" id="candles"></div>
+              <div class="cherry" style="top:86px; left:22%;"><span class="leaf"></span></div>
+              <div class="cherry" style="top:86px; left:70%;"><span class="leaf"></span></div>
+            </div>
+
+            <!-- middle -->
+            <div class="tier mid">
+              <div class="icing">
+                <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+                <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+              </div>
+            </div>
+
+            <!-- bottom -->
+            <div class="tier bot">
+              <div class="icing">
+                <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+                <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+              </div>
+            </div>
+
+            <div class="plate"></div>
+          </div>
+        </div>
+
+        <!-- Right side: countdown / reveal / controls -->
+        <div class="side">
+          <!-- Countdown -->
+          <div id="countdown" class="countdown" role="timer" aria-live="polite"></div>
+
+          <!-- Reveal block (hidden until midnight) -->
+          <div id="reveal" class="reveal" hidden>
+            <h2 class="reveal-title">It’s Midnight — Happy Birthday <span class="royal">HIGHNESS</span> ✨</h2>
+
+            <blockquote class="quote">
+              “With you, I choose every sunrise, every season, every lifetime — my partner, my peace, my forever.”
+            </blockquote>
+
+            <p class="message">
+              Thank you for being the calm and the color of my world.
+              May this year hold more laughter than our memories can carry,
+              and more love than words can hold.
+            </p>
+
+            <!-- Image placeholder (load from device via button below) -->
+            <figure class="photo-wrap">
+              <img id="herPhoto" alt="Your special photo" />
+              <figcaption id="photoCaption">Our favorite memory, forever.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Controls -->
+          <div class="controls">
+            <button class="btn" id="cutBtn" aria-label="Cut the cake">Cut the cake 🎂</button>
+            <button class="btn" id="balloonBtn" aria-label="Release balloons">Release balloons 🎈</button>
+            <button class="btn" id="fireBtn" aria-label="Fireworks">Fireworks 🎆</button>
+            <button class="btn" id="musicBtn" aria-label="Play or pause music">Play music ♫</button>
+            <button class="btn ghost" id="photoBtn" aria-label="Choose a photo">Load photo 📷</button>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+          </div>
+
+          <p class="hint">
+            To show your photo at midnight, tap <b>Load photo</b> and select:<br />
+            <i>WhatsApp Image 2025-08-17 at 12.47.53 AM.jpeg</i> (from your Downloads).
+          </p>
+
+          <audio id="bgm" preload="auto" crossorigin="anonymous">
+            <!-- Place your **licensed** audio file in the same folder and name it exactly like below: -->
+            <source src="memories-of-a-friend.mp3" type="audio/mpeg" />
+          </audio>
+
+          <footer class="footer">Optimized for Chrome • Works offline • Timezone: PKT (UTC+05:00)</footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
